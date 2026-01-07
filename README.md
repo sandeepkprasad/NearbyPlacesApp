@@ -95,3 +95,20 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+## Architecture
+
+This project follows a clear separation of concerns as required.
+
+- **React Native**: Used only for UI rendering (map, markers, user interaction).  
+  No business or location logic is implemented in React Native.
+
+- **Android Native**: Follows the MVVM architecture.
+  - **ViewModel**: Handles business logic and state.
+  - **Repository**: Responsible for location and nearby places data.
+  - **Native Module**: Acts as a bridge to expose Android data to React Native.
+
+Note: On some Android OEM devices (e.g., Motorola),
+Google Maps marker rendering can be inconsistent.
+The map integration and native data flow are demonstrated,
+with a list-based fallback UI for reliability.
